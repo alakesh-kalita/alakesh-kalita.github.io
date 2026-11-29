@@ -22,14 +22,14 @@
     <link id="theme-style" rel="stylesheet" href="assets/css/styles.css">
         <style>
         /* Embedded, page-local CSS: shared header and footer remain untouched. */
-        #students { --ink:#17243b; --muted:#526278; --accent:#405fa0; --line:#e2e8f0; padding:32px 0 42px; color:var(--ink); font-family:Lato,Arial,sans-serif; }
-        #students .page-title { font-family:Montserrat,Lato,sans-serif; font-size:34px; font-weight:700; letter-spacing:-1px; margin:0 0 24px; padding:0; border:0; color:var(--ink); }
-        #students .page-title::before { content:'RESEARCH GROUP'; display:block; color:var(--accent); font:700 11px/1.6 Montserrat,Arial,sans-serif; letter-spacing:2px; margin-bottom:8px; }
+        #students { --ink:#17243b; --muted:#526278; --accent:#405fa0; --line:#e2e8f0; padding:32px 0 42px; color:var(--ink); font-family:var(--student-font,Lato,Arial,sans-serif); }
+        #students .page-title { font-family:inherit; font-size:34px; font-weight:700; letter-spacing:-1px; margin:0 0 24px; padding:0; border:0; color:var(--ink); }
+        #students .page-title::before { content:'RESEARCH GROUP'; display:block; color:var(--accent); font:700 11px/1.6 var(--student-font,Lato,Arial,sans-serif); letter-spacing:2px; margin-bottom:8px; }
         #students .stats-container { display:flex; flex-wrap:wrap; gap:16px; margin:0 0 36px; }
         #students .stat-box { flex:1 1 180px; min-width:0; padding:23px 24px; border:1px solid var(--line); border-top:3px solid #5272ac; background:linear-gradient(145deg,#fff,#f5f8fc); border-radius:12px; box-shadow:0 4px 16px rgba(23,36,59,.05); }
-        #students .stat-number { font:700 34px/1.15 Montserrat,Lato,sans-serif; color:#294879; }
+        #students .stat-number { font:700 34px/1.15 var(--student-font,Lato,Arial,sans-serif); color:#294879; }
         #students .stat-label { font-size:13px; font-weight:700; color:var(--muted); margin-top:8px; }
-        #students h3 { display:flex; align-items:center; gap:12px; font:700 22px/1.4 Montserrat,Lato,sans-serif; color:var(--ink); margin:34px 0 16px; padding:0; border:0; }
+        #students h3 { display:flex; align-items:center; gap:12px; font:700 22px/1.4 var(--student-font,Lato,Arial,sans-serif); color:var(--ink); margin:34px 0 16px; padding:0; border:0; }
         #students h3::before { content:''; width:4px; height:24px; border-radius:4px; background:#5272ac; flex:none; }
         #students .table-container { border:1px solid var(--line); border-radius:12px; background:#fff; box-shadow:0 5px 22px rgba(23,36,59,.06); overflow:hidden; margin-bottom:28px; }
         #students .table-responsive { overflow-x:auto; margin:0; border:0; }
@@ -65,6 +65,7 @@
             #students tr { break-inside:avoid; }
             #students .table > thead > tr > th { background:#eee; color:#000; }
         }
+        #students table, #students th, #students td, #students .badge { font-family:inherit; }
         </style>
 
 
@@ -73,6 +74,14 @@
         		    <script> 
         		    $(function(){
         		      $("#includedMyInfo").load("header.html", function () {
+                        // Match the font of the shared header's name, rather than guessing its CSS.
+                        var headings = this.querySelectorAll('h1,h2,h3,h4,h5,h6,.name');
+                        var nameHeading = Array.prototype.find.call(headings, function (el) {
+                            return /Alakesh\s+Kalita/i.test(el.textContent || '');
+                        }) || this.querySelector('.profile-content .name, h1') || this;
+                        var font = getComputedStyle(nameHeading).fontFamily;
+                        var students = document.getElementById('students');
+                        if (students && font) students.style.setProperty('--student-font', font);
                         var nodes = this.querySelectorAll('h1,h2,h3,h4,h5,h6,p,div');
                         Array.prototype.forEach.call(nodes, function (el) {
                             var txt = el.textContent || '';
